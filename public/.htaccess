@@ -7,7 +7,7 @@ AddType text/plain;charset=UTF-8 .txt
 
 <IfModule mod_headers.c>
   <FilesMatch "^(index\.html|default\.php)$">
-    Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </index.md>; rel=\"alternate\"; type=\"text/markdown\""
+    Header set Link '</llms.txt>; rel="describedby"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown"'
     Header merge Vary Accept
   </FilesMatch>
   <FilesMatch "\.md$">
