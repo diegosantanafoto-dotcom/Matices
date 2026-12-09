@@ -1,13 +1,14 @@
-name: Deploy Matices to Hostinger
+name: Build & Deploy Matices
 
 on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 jobs:
-  web-deploy:
-    name: 🎉 Deploy site to Hostinger
+  build-and-verify:
+    name: 🔨 Build & Verify (Hostinger Auto-Deploy)
     runs-on: ubuntu-latest
     steps:
       - name: 🚚 Get latest code
@@ -22,42 +23,19 @@ jobs:
       - name: 📦 Install dependencies
         run: npm ci
 
-      - name: 🔨 Build project
+      - name: 🔍 Lint
+        run: npm run lint
+
+      - name: 🔨 Build project (main + hallomatices)
         run: npm run build
 
-      - name: 📦 Install lftp
-        run: sudo apt-get install -y lftp
-
-      - name: 🚀 Deploy subdomain hallo.matices.ch via Python FTP
-        env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-        run: python3 scripts/ftp-deploy-hallomatices.py
-
-      - name: 📁 Deploy main domain matices.ch via FTP to Hostinger
-        env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      - name: ✅ Verify dist/hallomatices bundle
         run: |
-          lftp -c "
-            set ftp:ssl-allow no;
-            set ssl:verify-certificate no;
-            set ftp:use-mdtm no;
-            set net:reconnect-interval-base 3;
-            set net:max-retries 2;
-            set cmd:fail-exit yes;
-            open -u $FTP_USERNAME,$FTP_PASSWORD $FTP_SERVER;
-
-            set cmd:fail-exit no;
-            pwd;
-
-            # Dominio principal matices.ch (primero archivos core, luego assets e images)
-            echo '=== Sincronizando dominio general matices.ch en ./public_html/ ===';
-            mirror --reverse --no-perms --no-umask --parallel=4 --verbose -x '^images(/|$)' -x '^hallomatices(/|$)' -x '^\.well-known/acme-challenge(/|$)' ./dist/ ./public_html/;
-            mirror --reverse --delete --no-perms --no-umask --parallel=4 --verbose ./dist/assets/ ./public_html/assets/;
-            mirror --reverse --delete --no-perms --no-umask --parallel=6 --verbose ./dist/images/ ./public_html/images/;
-
-            bye
-          "
+          test -f dist/index.html
+          test -f dist/hallomatices/index.html
+          test -f dist/hallomatices/default.php
+          test -f dist/hallomatices/.htaccess
+          test -f dist/.well-known/mcp/server-card.json
+          test -f dist/llms.txt
+          test -f dist/sitemap.xml
+          test -f dist/robots.txt
