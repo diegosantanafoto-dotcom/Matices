@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <defs>
+    <!-- Filtro de relieve textil ultra sutil -->
+    <filter id="fabricTexture" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#000000" flood-opacity="0.25"/>
+    </filter>
+
+    <!-- Gradiente lineal de tinta serigráfica / DTF -->
+    <linearGradient id="inkGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111114"/>
+      <stop offset="50%" stop-color="#1A1822"/>
+      <stop offset="100%" stop-color="#241E33"/>
+    </linearGradient>
+
+    <!-- Gradiente de acento sutil -->
+    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7C68EE"/>
+      <stop offset="100%" stop-color="#9C8CF8"/>
+    </linearGradient>
+  </defs>
+
+  <g filter="url(#fabricTexture)">
+    
+    <!-- ==========================================
+         1. MARCO LINEAL TÉCNICO & CROSSHAIRS
+         ========================================== -->
+    <!-- Marco rectangular exterior fino -->
+    <rect x="70" y="60" width="460" height="480" fill="none" stroke="#1A1822" stroke-width="1.8" opacity="0.85"/>
+    <rect x="80" y="70" width="440" height="460" fill="none" stroke="#1A1822" stroke-width="0.8" stroke-dasharray="6 4" opacity="0.45"/>
+
+    <!-- Crosshairs en las 4 esquinas (estilo técnico suizo) -->
+    <!-- Esquina superior izquierda -->
+    <line x1="60" y1="60" x2="80" y2="60" stroke="#1A1822" stroke-width="2"/>
+    <line x1="70" y1="50" x2="70" y2="70" stroke="#1A1822" stroke-width="2"/>
+    <circle cx="70" cy="60" r="2.5" fill="#7C68EE"/>
+
+    <!-- Esquina superior derecha -->
+    <line x1="520" y1="60" x2="540" y2="60" stroke="#1A1822" stroke-width="2"/>
+    <line x1="530" y1="50" x2="530" y2="70" stroke="#1A1822" stroke-width="2"/>
+    <circle cx="530" cy="60" r="2.5" fill="#7C68EE"/>
+
+    <!-- Esquina inferior izquierda -->
+    <line x1="60" y1="540" x2="80" y2="540" stroke="#1A1822" stroke-width="2"/>
+    <line x1="70" y1="530" x2="70" y2="550" stroke="#1A1822" stroke-width="2"/>
+    <circle cx="70" cy="540" r="2.5" fill="#7C68EE"/>
+
+    <!-- Esquina inferior derecha -->
+    <line x1="520" y1="540" x2="540" y2="540" stroke="#1A1822" stroke-width="2"/>
+    <line x1="530" y1="530" x2="530" y2="550" stroke="#1A1822" stroke-width="2"/>
+    <circle cx="530" cy="540" r="2.5" fill="#7C68EE"/>
+
+    <!-- ==========================================
+         2. ENCABEZADO TÉCNICO LINEAL
+         ========================================== -->
+    <text x="96" y="94" font-family="'Inter Tight', 'Inter', sans-serif" font-size="10.5" font-weight="800" fill="#1A1822" letter-spacing="3.5">
+      MATICES // TEXTILE ARCHIVE
+    </text>
+    <text x="504" y="94" font-family="'Inter Tight', 'Inter', monospace" font-size="10" font-weight="700" fill="#6B6A78" letter-spacing="2" text-anchor="end">
+      47°25'N · 9°22'E · ST. GALLEN 🇨🇭
+    </text>
+    <line x1="96" y1="106" x2="504" y2="106" stroke="#1A1822" stroke-width="1.2" opacity="0.3"/>
+
+    <!-- ==========================================
+         3. LÍNEAS TOPOGRÁFICAS / ONDAS DE CONTORNO (ARTE LINEAL CREATIVO)
+         Fluyen orgánicamente adaptándose al relieve del pecho
+         ========================================== -->
+    <g opacity="0.85">
+      <path d="M 96,150 C 180,125 240,165 330,135 C 410,110 460,145 504,130" fill="none" stroke="#1A1822" stroke-width="1.2"/>
+      <path d="M 96,165 C 180,140 240,180 330,150 C 410,125 460,160 504,145" fill="none" stroke="#1A1822" stroke-width="1.4"/>
+      <path d="M 96,180 C 180,155 240,195 330,165 C 410,140 460,175 504,160" fill="none" stroke="#7C68EE" stroke-width="1.8" stroke-dasharray="5 3"/>
+      <path d="M 96,195 C 180,170 240,210 330,180 C 410,155 460,190 504,175" fill="none" stroke="#1A1822" stroke-width="1.2"/>
+      <path d="M 96,210 C 180,185 240,225 330,195 C 410,170 460,205 504,190" fill="none" stroke="#1A1822" stroke-width="0.9" opacity="0.6"/>
+    </g>
+
+    <!-- Marcadores de coordenadas sobre las líneas -->
+    <circle cx="210" cy="170" r="3" fill="#1A1822"/>
+    <text x="220" y="174" font-family="'Inter Tight', monospace" font-size="8.5" font-weight="700" fill="#6B6A78" letter-spacing="1">POINT 01 // TEXTILE WEAVE</text>
+
+    <!-- ==========================================
+         4. LOGOTIPO CENTRAL STREETWEAR "MATICES"
+         ========================================== -->
+    <g transform="translate(300, 290)">
+      <!-- Sombra interior simulada -->
+      <text x="0" y="0" font-family="'Inter Tight', 'Inter', sans-serif" font-size="68" font-weight="900" fill="url(#inkGradient)" letter-spacing="-3px" text-anchor="middle">
+        matices
+      </text>
+
+      <!-- Subtítulo de autor -->
+      <text x="0" y="30" font-family="'Inter Tight', 'Inter', sans-serif" font-size="12" font-weight="800" fill="#7C68EE" letter-spacing="6" text-anchor="middle">
+        CREATIVIDAD Y DETALLES.
+      </text>
+
+      <!-- Pequeño corazón geométrico de la marca -->
+      <path d="M 0,-72 C 0,-80 -9,-83 -13,-76 C -17,-83 -26,-80 -26,-72 C -26,-62 -13,-52 -13,-52 C -13,-52 0,-62 0,-72 Z" fill="#7C68EE" transform="translate(13, 0) scale(0.65)"/>
+    </g>
+
+    <!-- ==========================================
+         5. LÍNEAS GEOMÉTRICAS INFERIORES & ESPECIFICACIONES
+         ========================================== -->
+    <!-- Línea divisoria central con micro marcas -->
+    <line x1="96" y1="365" x2="504" y2="365" stroke="#1A1822" stroke-width="1.6"/>
+    <line x1="280" y1="358" x2="320" y2="358" stroke="#7C68EE" stroke-width="3"/>
+
+    <!-- Grid de especificaciones lineales -->
+    <g transform="translate(96, 395)" font-family="'Inter Tight', 'Inter', monospace" font-size="9.5" font-weight="700" fill="#3A3845">
+      <text x="0" y="0" letter-spacing="1">PROCESS:</text>
+      <text x="90" y="0" font-weight="800" fill="#1A1822" letter-spacing="1.5">DTF HIGH-ELASTIC SUISSE</text>
+      <line x1="0" y1="12" x2="408" y2="12" stroke="#1A1822" stroke-width="0.8" opacity="0.2"/>
+
+      <text x="0" y="28" letter-spacing="1">FABRIC:</text>
+      <text x="90" y="28" font-weight="800" fill="#1A1822" letter-spacing="1.5">100% COMBED COTTON · 280 GSM</text>
+      <line x1="0" y1="40" x2="408" y2="40" stroke="#1A1822" stroke-width="0.8" opacity="0.2"/>
+
+      <text x="0" y="56" letter-spacing="1">ORIGIN:</text>
+      <text x="90" y="56" font-weight="800" fill="#7C68EE" letter-spacing="1.5">ST. GALLEN · SWITZERLAND 🇨🇭</text>
+    </g>
+
+    <!-- Barcode lineal minimalista & Certificación -->
+    <g transform="translate(96, 485)">
+      <!-- Líneas de código de barras contemporáneo -->
+      <rect x="0" y="0" width="2" height="26" fill="#1A1822"/>
+      <rect x="5" y="0" width="4" height="26" fill="#1A1822"/>
+      <rect x="12" y="0" width="1.5" height="26" fill="#1A1822"/>
+      <rect x="17" y="0" width="3" height="26" fill="#1A1822"/>
+      <rect x="23" y="0" width="5" height="26" fill="#1A1822"/>
+      <rect x="31" y="0" width="2" height="26" fill="#1A1822"/>
+      <rect x="36" y="0" width="1" height="26" fill="#1A1822"/>
+      <rect x="40" y="0" width="4" height="26" fill="#1A1822"/>
+      <rect x="47" y="0" width="2" height="26" fill="#1A1822"/>
+      <rect x="52" y="0" width="6" height="26" fill="#1A1822"/>
+      <rect x="61" y="0" width="1.5" height="26" fill="#1A1822"/>
+      <rect x="65" y="0" width="3" height="26" fill="#1A1822"/>
+      <rect x="71" y="0" width="2" height="26" fill="#1A1822"/>
+      <rect x="76" y="0" width="4" height="26" fill="#1A1822"/>
+      <rect x="83" y="0" width="1.5" height="26" fill="#1A1822"/>
+      <rect x="88" y="0" width="5" height="26" fill="#1A1822"/>
+      <rect x="96" y="0" width="2" height="26" fill="#1A1822"/>
+
+      <text x="115" y="16" font-family="'Inter Tight', monospace" font-size="10" font-weight="800" fill="#1A1822" letter-spacing="2">
+        SN-2026-MTC-CH
+      </text>
+
+      <text x="408" y="16" font-family="'Inter Tight', sans-serif" font-size="10.5" font-weight="900" fill="#1A1822" letter-spacing="2" text-anchor="end">
+        AUTHENTIC GARMENT
+      </text>
+    </g>
+
+  </g>
+</svg>

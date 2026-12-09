@@ -3,18 +3,19 @@ import path from 'node:path';
 
 const distDir = path.resolve('dist');
 const subDir = path.join(distDir, 'hallomatices');
+const customSiteDir = path.resolve('hallomatices-site');
 
-// Clean target subfolder before populating from dist/
+if (!fs.existsSync(customSiteDir)) {
+  throw new Error('Missing hallomatices-site directory for hallo.matices.ch');
+}
+
+// Clean target subfolder before populating from hallomatices-site/
 fs.rmSync(subDir, { recursive: true, force: true });
 fs.mkdirSync(subDir, { recursive: true });
 
 function copyRecursive(src, dest) {
   const entries = fs.readdirSync(src, { withFileTypes: true });
   for (const entry of entries) {
-    // Skip images/ (420MB served via matices.ch) and hallomatices/ itself
-    if (src === distDir && (entry.name === 'images' || entry.name === 'hallomatices')) {
-      continue;
-    }
     const srcPath = path.join(src, entry.name);
     const destPath = path.join(dest, entry.name);
     if (entry.isDirectory()) {
@@ -26,33 +27,30 @@ function copyRecursive(src, dest) {
   }
 }
 
-copyRecursive(distDir, subDir);
+copyRecursive(customSiteDir, subDir);
 
-// Customize .htaccess for hallo.matices.ch so /images/* resolves via matices.ch
-const subHtaccessPath = path.join(subDir, '.htaccess');
-if (fs.existsSync(subHtaccessPath)) {
-  let htaccess = fs.readFileSync(subHtaccessPath, 'utf8');
-  htaccess = htaccess.replace(
-    'RewriteRule ^default\\.php$ / [R=301,L]',
-    'RewriteRule ^default\\.php$ / [R=301,L]\n\n  # Serve media assets from primary domain without duplicating 420MB\n  RewriteRule ^images/(.*)$ https://matices.ch/images/$1 [R=301,L]'
-  );
-  fs.writeFileSync(subHtaccessPath, htaccess, 'utf8');
+// Copy shared 404 page and default.php safeguard
+const notFoundSrc = path.join(distDir, '404.html');
+if (fs.existsSync(notFoundSrc)) {
+  fs.copyFileSync(notFoundSrc, path.join(subDir, '404.html'));
+}
+const defaultPhpSrc = path.join(distDir, 'default.php');
+if (fs.existsSync(defaultPhpSrc)) {
+  fs.copyFileSync(defaultPhpSrc, path.join(subDir, 'default.php'));
 }
 
-// Tailor metadata & pre-render fallback for hallo.matices.ch (Textildruck, Stickerei & Merch)
-const subIndexPath = path.join(subDir, 'index.html');
-if (fs.existsSync(subIndexPath)) {
-  let html = fs.readFileSync(subIndexPath, 'utf8');
-  html = html
-    .replace(
-      '<title>matices.ch — Visual Direction & Editorial Photography</title>',
-      '<title>hallo.matices.ch — Textildruck, Stickerei & Custom Merch | matices</title>'
-    )
-    .replace(
-      '<link rel="canonical" href="https://matices.ch/" />',
-      '<link rel="canonical" href="https://hallo.matices.ch/" />'
-    );
-  fs.writeFileSync(subIndexPath, html, 'utf8');
-}
+// Write clean .htaccess for hallo.matices.ch standalone static site
+const subHtaccess = `DirectoryIndex index.html index.php
+ErrorDocument 404 /404.html
 
-console.log('Prepared dist/hallomatices/ for hallo.matices.ch');
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Redirect Hostinger default.php cleanly to /
+  RewriteRule ^default\\.php$ / [R=301,L]
+</IfModule>
+`;
+fs.writeFileSync(path.join(subDir, '.htaccess'), subHtaccess, 'utf8');
+
+console.log('Prepared dist/hallomatices/ from hallomatices-site/ for hallo.matices.ch');

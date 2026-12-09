@@ -33,6 +33,9 @@ jobs:
         run: |
           test -f dist/index.html
           test -f dist/hallomatices/index.html
+          test -f dist/hallomatices/style.css
+          test -f dist/hallomatices/app.js
+          test -f dist/hallomatices/translations.js
           test -f dist/hallomatices/default.php
           test -f dist/hallomatices/.htaccess
           test -f dist/.well-known/mcp/server-card.json
