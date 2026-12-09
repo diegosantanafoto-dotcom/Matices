@@ -147,19 +147,21 @@ document.addEventListener('DOMContentLoaded', () => {
       setBusoActive(!isCurrently);
     });
 
-    // Efecto 3D sutil (seguimiento suave del cursor)
-    heroModelShowcase.addEventListener('mousemove', (e) => {
-      const rect = heroModelShowcase.getBoundingClientRect();
-      const x = e.clientX - rect.left - rect.width / 2;
-      const y = e.clientY - rect.top - rect.height / 2;
-      const rotateX = -(y / rect.height) * 8;
-      const rotateY = (x / rect.width) * 8;
-      heroModelShowcase.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-    });
+    // Efecto 3D sutil solo en dispositivos con cursor hover real
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      heroModelShowcase.addEventListener('mousemove', (e) => {
+        const rect = heroModelShowcase.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        const rotateX = -(y / rect.height) * 8;
+        const rotateY = (x / rect.width) * 8;
+        heroModelShowcase.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+      });
 
-    heroModelShowcase.addEventListener('mouseleave', () => {
-      heroModelShowcase.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-    });
+      heroModelShowcase.addEventListener('mouseleave', () => {
+        heroModelShowcase.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+      });
+    }
   }
 
 
@@ -743,17 +745,19 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
 
-      // Touch
+      // Touch (evitar scroll de pagina mientras se arrastra el logo)
       logoEl.addEventListener('touchstart', (e) => {
         isDragging = true;
         logoEl.classList.add('is-dragging');
         activeZone = zoneName;
-      }, { passive: true });
+        if (e.cancelable) e.preventDefault();
+      }, { passive: false });
 
       document.addEventListener('touchmove', (e) => {
         if (!isDragging || !e.touches || !e.touches[0]) return;
+        if (e.cancelable) e.preventDefault();
         move(e.touches[0].clientX, e.touches[0].clientY);
-      }, { passive: true });
+      }, { passive: false });
 
       document.addEventListener('touchend', () => {
         if (isDragging) {
