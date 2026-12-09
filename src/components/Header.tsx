@@ -30,17 +30,20 @@ export const Header: React.FC<HeaderProps> = ({
   const { lang, setLang, t } = useLanguage();
   const isDe = lang === 'DE';
 
-  const isMainDomain = typeof window !== 'undefined' && 
-    (window.location.hostname === 'matices.ch' || window.location.hostname === 'www.matices.ch');
+  const hostname = typeof window !== 'undefined' ? window.location.hostname.toLowerCase() : '';
+  const isMainDomain = hostname === 'matices.ch' || hostname === 'www.matices.ch';
+  const isMerchSubdomain = hostname === 'hallo.matices.ch' || hostname === 'www.hallo.matices.ch';
 
-  const navItems: Array<'PORTFOLIO' | 'PROYECTOS' | 'VÍDEOS' | 'MERCH' | 'DIGITAL' | '+INFO'> = [
-    'PORTFOLIO',
-    'PROYECTOS',
-    'VÍDEOS',
-    ...(isMainDomain ? [] : (['MERCH'] as const)),
-    'DIGITAL',
-    '+INFO'
-  ];
+  const navItems: Array<'PORTFOLIO' | 'PROYECTOS' | 'VÍDEOS' | 'MERCH' | 'DIGITAL' | '+INFO'> = isMerchSubdomain
+    ? ['MERCH', 'PORTFOLIO', 'PROYECTOS', 'VÍDEOS', 'DIGITAL', '+INFO']
+    : [
+        'PORTFOLIO',
+        'PROYECTOS',
+        'VÍDEOS',
+        ...(isMainDomain ? [] : (['MERCH'] as const)),
+        'DIGITAL',
+        '+INFO'
+      ];
 
   const navItemKeyMap: Record<string, string> = {
     'PORTFOLIO': 'nav.portfolio',

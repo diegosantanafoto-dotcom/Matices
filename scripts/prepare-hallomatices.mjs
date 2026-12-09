@@ -39,4 +39,20 @@ if (fs.existsSync(subHtaccessPath)) {
   fs.writeFileSync(subHtaccessPath, htaccess, 'utf8');
 }
 
+// Tailor metadata & pre-render fallback for hallo.matices.ch (Textildruck, Stickerei & Merch)
+const subIndexPath = path.join(subDir, 'index.html');
+if (fs.existsSync(subIndexPath)) {
+  let html = fs.readFileSync(subIndexPath, 'utf8');
+  html = html
+    .replace(
+      '<title>matices.ch — Visual Direction & Editorial Photography</title>',
+      '<title>hallo.matices.ch — Textildruck, Stickerei & Custom Merch | matices</title>'
+    )
+    .replace(
+      '<link rel="canonical" href="https://matices.ch/" />',
+      '<link rel="canonical" href="https://hallo.matices.ch/" />'
+    );
+  fs.writeFileSync(subIndexPath, html, 'utf8');
+}
+
 console.log('Prepared dist/hallomatices/ for hallo.matices.ch');

@@ -24,7 +24,7 @@ const TAB_TO_PATH: Record<AppTab, string> = {
   '+INFO': '/about',
 };
 
-function resolveInitialRoute(isMainDomain: boolean): { tab: AppTab; legalTab?: LegalTab; scrollToContact?: boolean } {
+function resolveInitialRoute(isMainDomain: boolean, isMerchSubdomain: boolean): { tab: AppTab; legalTab?: LegalTab; scrollToContact?: boolean } {
   if (typeof window === 'undefined') return { tab: 'HOME' };
   const path = window.location.pathname.replace(/\/+$/, '').toLowerCase() || '/';
   if (path === '/portfolio') return { tab: 'PORTFOLIO' };
@@ -33,18 +33,19 @@ function resolveInitialRoute(isMainDomain: boolean): { tab: AppTab; legalTab?: L
   if (path === '/merch' && !isMainDomain) return { tab: 'MERCH' };
   if (path === '/digital') return { tab: 'DIGITAL' };
   if (path === '/about' || path === '/info') return { tab: '+INFO' };
-  if (path === '/contact') return { tab: 'HOME', scrollToContact: true };
-  if (path === '/impressum') return { tab: 'HOME', legalTab: 'IMPRESSUM' };
-  if (path === '/privacy') return { tab: 'HOME', legalTab: 'PRIVACY' };
-  if (path === '/cookies') return { tab: 'HOME', legalTab: 'COOKIES' };
-  return { tab: 'HOME' };
+  if (path === '/contact') return { tab: isMerchSubdomain ? 'MERCH' : 'HOME', scrollToContact: true };
+  if (path === '/impressum') return { tab: isMerchSubdomain ? 'MERCH' : 'HOME', legalTab: 'IMPRESSUM' };
+  if (path === '/privacy') return { tab: isMerchSubdomain ? 'MERCH' : 'HOME', legalTab: 'PRIVACY' };
+  if (path === '/cookies') return { tab: isMerchSubdomain ? 'MERCH' : 'HOME', legalTab: 'COOKIES' };
+  return { tab: isMerchSubdomain ? 'MERCH' : 'HOME' };
 }
 
 export function App() {
-  const isMainDomain = typeof window !== 'undefined' && 
-    (window.location.hostname === 'matices.ch' || window.location.hostname === 'www.matices.ch');
+  const hostname = typeof window !== 'undefined' ? window.location.hostname.toLowerCase() : '';
+  const isMainDomain = hostname === 'matices.ch' || hostname === 'www.matices.ch';
+  const isMerchSubdomain = hostname === 'hallo.matices.ch' || hostname === 'www.hallo.matices.ch';
 
-  const initialRoute = resolveInitialRoute(isMainDomain);
+  const initialRoute = resolveInitialRoute(isMainDomain, isMerchSubdomain);
 
   const [activeTab, setActiveTab] = useState<AppTab>(initialRoute.tab);
   const [selectedCategory, setSelectedCategory] = useState<string>('todos');
@@ -66,14 +67,17 @@ export function App() {
   }, []);
 
   const handleSelectTab = useCallback((tab: AppTab) => {
-    const resolvedTab = tab === 'MERCH' && isMainDomain ? 'HOME' : tab;
+    let resolvedTab = tab === 'MERCH' && isMainDomain ? 'HOME' : tab;
+    if (isMerchSubdomain && resolvedTab === 'HOME') {
+      resolvedTab = 'MERCH';
+    }
     setActiveTab(resolvedTab);
-    const targetPath = TAB_TO_PATH[resolvedTab] || '/';
+    const targetPath = isMerchSubdomain && resolvedTab === 'MERCH' ? '/' : (TAB_TO_PATH[resolvedTab] || '/');
     if (typeof window !== 'undefined' && window.location.pathname !== targetPath) {
       window.history.pushState({}, '', targetPath);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [isMainDomain]);
+  }, [isMainDomain, isMerchSubdomain]);
 
   useEffect(() => {
     if (initialRoute.scrollToContact) {
@@ -83,7 +87,7 @@ export function App() {
     }
 
     const onPopState = () => {
-      const route = resolveInitialRoute(isMainDomain);
+      const route = resolveInitialRoute(isMainDomain, isMerchSubdomain);
       setActiveTab(route.tab);
       if (route.legalTab) {
         setLegalInitialTab(route.legalTab);
@@ -101,7 +105,7 @@ export function App() {
     const onWebMcpNavigate = (e: Event) => {
       const section = (e as CustomEvent<{ section: string }>).detail?.section;
       const map: Record<string, AppTab> = {
-        home: 'HOME',
+        home: isMerchSubdomain ? 'MERCH' : 'HOME',
         portfolio: 'PORTFOLIO',
         projects: 'PROYECTOS',
         videos: 'VÍDEOS',
@@ -121,7 +125,7 @@ export function App() {
       window.removeEventListener('popstate', onPopState);
       window.removeEventListener('matices:navigate', onWebMcpNavigate);
     };
-  }, [handleSelectTab, initialRoute.scrollToContact, isMainDomain]);
+  }, [handleSelectTab, initialRoute.scrollToContact, isMainDomain, isMerchSubdomain]);
 
   return (
     <div className="min-h-screen bg-white text-[#0F0F12] font-sans selection:bg-[#0F0F12] selection:text-white relative">

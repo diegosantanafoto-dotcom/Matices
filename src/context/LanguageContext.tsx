@@ -13,7 +13,7 @@ const TRANSLATIONS: Record<string, Record<Language, string>> = {
   'nav.portfolio': { DE: 'PORTFOLIO', EN: 'PORTFOLIO' },
   'nav.proyectos': { DE: 'PROJEKTE', EN: 'PROJECTS' },
   'nav.videos': { DE: 'VIDEOS', EN: 'VIDEOS' },
-  'nav.merch': { DE: 'MERCH & SHOP', EN: 'MERCH & SHOP' },
+  'nav.merch': { DE: 'DRUCK & STICKEREI', EN: 'PRINT & EMBROIDERY' },
   'nav.digital': { DE: 'DIGITAL & KI', EN: 'DIGITAL & AI' },
   'nav.info': { DE: 'ÜBER UNS', EN: 'ABOUT US' },
 
