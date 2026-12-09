@@ -33,31 +33,34 @@ jobs:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-          FTP_SERVER_DIR: ${{ secrets.FTP_SERVER_DIR }}
         run: |
           lftp -c "
-            set cmd:fail-exit no;
             set ftp:ssl-allow no;
             set ssl:verify-certificate no;
+            set ftp:use-mdtm no;
+            set net:reconnect-interval-base 3;
+            set net:max-retries 2;
+            set cmd:fail-exit yes;
             open -u $FTP_USERNAME,$FTP_PASSWORD $FTP_SERVER;
-            
-            # 1. Despliegue en subdominio hallo.matices.ch (ambas rutas relativas para máxima compatibilidad)
-            echo '=== Sincronizando subdominio hallo.matices.ch en ./hallomatices/ ===';
-            mkdir -p ./hallomatices/;
-            rm ./hallomatices/default.php;
-            mirror --reverse --delete --verbose ./dist/ ./hallomatices/;
 
-            echo '=== Sincronizando subdominio hallo.matices.ch en ./public_html/hallomatices/ ===';
-            mkdir -p ./public_html/hallomatices/;
-            rm ./public_html/hallomatices/default.php;
-            mirror --reverse --delete --verbose ./dist/ ./public_html/hallomatices/;
+            set cmd:fail-exit no;
+            pwd;
 
-            # 2. Despliegue en dominio general matices.ch (ambas rutas relativas preservando subdominios)
-            echo '=== Sincronizando dominio general matices.ch en ./ ===';
-            mirror --reverse --delete -X 'hallomatices*' -X '.well-known*' -X 'public_html*' --verbose ./dist/ ./;
-
+            # 1. Dominio principal matices.ch (primero archivos core, luego assets e images)
             echo '=== Sincronizando dominio general matices.ch en ./public_html/ ===';
-            mirror --reverse --delete -X 'hallomatices*' -X '.well-known*' --verbose ./dist/ ./public_html/;
-            
+            mirror --reverse --no-perms --no-umask --parallel=4 --verbose -x '^images(/|$)' -x '^hallomatices(/|$)' -x '^\.well-known/acme-challenge(/|$)' ./dist/ ./public_html/;
+            mirror --reverse --delete --no-perms --no-umask --parallel=4 --verbose ./dist/assets/ ./public_html/assets/;
+            mirror --reverse --delete --no-perms --no-umask --parallel=6 --verbose ./dist/images/ ./public_html/images/;
+
+            # 2. Subdominio hallo.matices.ch (core primero para activacion inmediata, luego assets e images)
+            echo '=== Sincronizando subdominio hallo.matices.ch en ./public_html/hallomatices/ ===';
+            mkdir -p ./public_html/hallomatices;
+            mkdir -p ./public_html/hallomatices/assets;
+            mkdir -p ./public_html/hallomatices/images;
+            rm ./public_html/hallomatices/default.php;
+            mirror --reverse --no-perms --no-umask --parallel=4 --verbose -x '^images(/|$)' ./dist/ ./public_html/hallomatices/;
+            mirror --reverse --delete --no-perms --no-umask --parallel=4 --verbose ./dist/assets/ ./public_html/hallomatices/assets/;
+            mirror --reverse --delete --no-perms --no-umask --parallel=6 --verbose ./dist/images/ ./public_html/hallomatices/images/;
+
             bye
           "

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Header } from './components/Header';
 import { HomeGallery } from './components/HomeGallery';
 import { PortfolioGrid } from './components/PortfolioGrid';
@@ -12,37 +12,116 @@ import { BriefingModal } from './components/BriefingModal';
 import { LegalModal } from './components/LegalModal';
 import type { LegalTab } from './components/LegalModal';
 
+type AppTab = 'HOME' | 'PORTFOLIO' | 'PROYECTOS' | 'VÍDEOS' | 'MERCH' | 'DIGITAL' | '+INFO';
+
+const TAB_TO_PATH: Record<AppTab, string> = {
+  HOME: '/',
+  PORTFOLIO: '/portfolio',
+  PROYECTOS: '/projects',
+  'VÍDEOS': '/videos',
+  MERCH: '/merch',
+  DIGITAL: '/digital',
+  '+INFO': '/about',
+};
+
+function resolveInitialRoute(isMainDomain: boolean): { tab: AppTab; legalTab?: LegalTab; scrollToContact?: boolean } {
+  if (typeof window === 'undefined') return { tab: 'HOME' };
+  const path = window.location.pathname.replace(/\/+$/, '').toLowerCase() || '/';
+  if (path === '/portfolio') return { tab: 'PORTFOLIO' };
+  if (path === '/projects' || path === '/proyectos') return { tab: 'PROYECTOS' };
+  if (path === '/videos') return { tab: 'VÍDEOS' };
+  if (path === '/merch' && !isMainDomain) return { tab: 'MERCH' };
+  if (path === '/digital') return { tab: 'DIGITAL' };
+  if (path === '/about' || path === '/info') return { tab: '+INFO' };
+  if (path === '/contact') return { tab: 'HOME', scrollToContact: true };
+  if (path === '/impressum') return { tab: 'HOME', legalTab: 'IMPRESSUM' };
+  if (path === '/privacy') return { tab: 'HOME', legalTab: 'PRIVACY' };
+  if (path === '/cookies') return { tab: 'HOME', legalTab: 'COOKIES' };
+  return { tab: 'HOME' };
+}
+
 export function App() {
   const isMainDomain = typeof window !== 'undefined' && 
     (window.location.hostname === 'matices.ch' || window.location.hostname === 'www.matices.ch');
 
-  const [activeTab, setActiveTab] = useState<'HOME' | 'PORTFOLIO' | 'PROYECTOS' | 'VÍDEOS' | 'MERCH' | 'DIGITAL' | '+INFO'>('HOME');
+  const initialRoute = resolveInitialRoute(isMainDomain);
+
+  const [activeTab, setActiveTab] = useState<AppTab>(initialRoute.tab);
   const [selectedCategory, setSelectedCategory] = useState<string>('todos');
   const [bookingModalOpen, setBookingModalOpen] = useState<boolean>(false);
   const [bookingInitialType, setBookingInitialType] = useState<string | undefined>(undefined);
   
   // LEGAL MODAL STATE (SWISS nLPD & COMPLIANCE)
-  const [legalModalOpen, setLegalModalOpen] = useState<boolean>(false);
-  const [legalInitialTab, setLegalInitialTab] = useState<LegalTab>('IMPRESSUM');
+  const [legalModalOpen, setLegalModalOpen] = useState<boolean>(Boolean(initialRoute.legalTab));
+  const [legalInitialTab, setLegalInitialTab] = useState<LegalTab>(initialRoute.legalTab || 'IMPRESSUM');
 
   const handleOpenBooking = (type?: string) => {
     setBookingInitialType(type);
     setBookingModalOpen(true);
   };
 
-  const handleOpenLegal = (tab: LegalTab = 'IMPRESSUM') => {
+  const handleOpenLegal = useCallback((tab: LegalTab = 'IMPRESSUM') => {
     setLegalInitialTab(tab);
     setLegalModalOpen(true);
-  };
+  }, []);
 
-  const handleSelectTab = (tab: 'HOME' | 'PORTFOLIO' | 'PROYECTOS' | 'VÍDEOS' | 'MERCH' | 'DIGITAL' | '+INFO') => {
-    if (tab === 'MERCH' && isMainDomain) {
-      setActiveTab('HOME');
-      return;
+  const handleSelectTab = useCallback((tab: AppTab) => {
+    const resolvedTab = tab === 'MERCH' && isMainDomain ? 'HOME' : tab;
+    setActiveTab(resolvedTab);
+    const targetPath = TAB_TO_PATH[resolvedTab] || '/';
+    if (typeof window !== 'undefined' && window.location.pathname !== targetPath) {
+      window.history.pushState({}, '', targetPath);
     }
-    setActiveTab(tab);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  }, [isMainDomain]);
+
+  useEffect(() => {
+    if (initialRoute.scrollToContact) {
+      setTimeout(() => {
+        document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' });
+      }, 150);
+    }
+
+    const onPopState = () => {
+      const route = resolveInitialRoute(isMainDomain);
+      setActiveTab(route.tab);
+      if (route.legalTab) {
+        setLegalInitialTab(route.legalTab);
+        setLegalModalOpen(true);
+      } else {
+        setLegalModalOpen(false);
+      }
+      if (route.scrollToContact) {
+        setTimeout(() => {
+          document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' });
+        }, 100);
+      }
+    };
+
+    const onWebMcpNavigate = (e: Event) => {
+      const section = (e as CustomEvent<{ section: string }>).detail?.section;
+      const map: Record<string, AppTab> = {
+        home: 'HOME',
+        portfolio: 'PORTFOLIO',
+        projects: 'PROYECTOS',
+        videos: 'VÍDEOS',
+        digital: 'DIGITAL',
+        about: '+INFO',
+      };
+      if (section === 'contact') {
+        document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' });
+      } else if (section && map[section]) {
+        handleSelectTab(map[section]);
+      }
+    };
+
+    window.addEventListener('popstate', onPopState);
+    window.addEventListener('matices:navigate', onWebMcpNavigate);
+    return () => {
+      window.removeEventListener('popstate', onPopState);
+      window.removeEventListener('matices:navigate', onWebMcpNavigate);
+    };
+  }, [handleSelectTab, initialRoute.scrollToContact, isMainDomain]);
 
   return (
     <div className="min-h-screen bg-white text-[#0F0F12] font-sans selection:bg-[#0F0F12] selection:text-white relative">
@@ -104,6 +183,7 @@ export function App() {
         <ContactDock
           onOpenBooking={handleOpenBooking}
           onOpenLegal={handleOpenLegal}
+          onSelectTab={handleSelectTab}
         />
       )}
 

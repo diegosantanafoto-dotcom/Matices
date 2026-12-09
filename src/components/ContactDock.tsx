@@ -5,9 +5,10 @@ import { useLanguage } from '../context/LanguageContext';
 interface ContactDockProps {
   onOpenBooking: (type?: string) => void;
   onOpenLegal?: (tab?: 'IMPRESSUM' | 'PRIVACY' | 'COOKIES') => void;
+  onSelectTab?: (tab: 'HOME' | 'PORTFOLIO' | 'PROYECTOS' | 'VÍDEOS' | 'MERCH' | 'DIGITAL' | '+INFO') => void;
 }
 
-export const ContactDock: React.FC<ContactDockProps> = ({ onOpenBooking, onOpenLegal }) => {
+export const ContactDock: React.FC<ContactDockProps> = ({ onOpenBooking, onOpenLegal, onSelectTab }) => {
   const { lang, t } = useLanguage();
   const [quickEmail, setQuickEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
@@ -50,9 +51,7 @@ export const ContactDock: React.FC<ContactDockProps> = ({ onOpenBooking, onOpenL
             <span className="hidden sm:inline text-gray-300">•</span>
 
             <a
-              href="https://wa.me/41762155203"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="tel:+41762155203"
               className="flex items-center space-x-2 text-[#0F0F12] hover:text-gray-500 transition-colors font-bold text-sm"
             >
               <Phone className="w-4 h-4 text-gray-400" />
@@ -164,25 +163,59 @@ export const ContactDock: React.FC<ContactDockProps> = ({ onOpenBooking, onOpenL
         {/* BOTTOM COPYRIGHT */}
         <div className="pt-8 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between text-xs font-sans text-gray-400 gap-4">
           <p>© {new Date().getFullYear()} matices. {t('contact.rights')}</p>
-          <div className="flex space-x-6">
-            <button
-              onClick={() => onOpenLegal && onOpenLegal('IMPRESSUM')}
+          <div className="flex flex-wrap items-center justify-center gap-6">
+            <a
+              href="/about"
+              onClick={(e) => {
+                if (onSelectTab) {
+                  e.preventDefault();
+                  onSelectTab('+INFO');
+                }
+              }}
+              className="hover:text-[#0F0F12] transition-colors cursor-pointer"
+            >
+              {t('nav.info')}
+            </a>
+            <a
+              href="/contact"
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenBooking(isDe ? 'Kontakt & Projektanfrage' : 'Contact & Project Inquiry');
+              }}
+              className="hover:text-[#0F0F12] transition-colors cursor-pointer"
+            >
+              {isDe ? 'Kontakt' : 'Contact'}
+            </a>
+            <a
+              href="/impressum"
+              onClick={(e) => {
+                e.preventDefault();
+                if (onOpenLegal) onOpenLegal('IMPRESSUM');
+              }}
               className="hover:text-[#0F0F12] transition-colors cursor-pointer"
             >
               {t('legal.impressum')}
-            </button>
-            <button
-              onClick={() => onOpenLegal && onOpenLegal('PRIVACY')}
+            </a>
+            <a
+              href="/privacy"
+              onClick={(e) => {
+                e.preventDefault();
+                if (onOpenLegal) onOpenLegal('PRIVACY');
+              }}
               className="hover:text-[#0F0F12] transition-colors cursor-pointer"
             >
               {t('legal.privacy')}
-            </button>
-            <button
-              onClick={() => onOpenLegal && onOpenLegal('COOKIES')}
+            </a>
+            <a
+              href="/cookies"
+              onClick={(e) => {
+                e.preventDefault();
+                if (onOpenLegal) onOpenLegal('COOKIES');
+              }}
               className="hover:text-[#0F0F12] transition-colors cursor-pointer"
             >
               {t('legal.cookies')}
-            </button>
+            </a>
           </div>
         </div>
 

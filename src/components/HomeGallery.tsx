@@ -48,6 +48,9 @@ export const HomeGallery: React.FC<HomeGalleryProps> = ({ onOpenBooking }) => {
 
   return (
     <section id="home-gallery" className="pt-56 pb-20 bg-white w-full relative">
+      <h1 className="sr-only">
+        matices.ch — Visuelle Regie, Redaktionelle Fotografie &amp; Filmproduktion in St. Gallen, Schweiz
+      </h1>
 
       <div className="w-full max-w-[100vw] px-2 sm:px-6 md:px-10 lg:px-12 relative z-10">
 
