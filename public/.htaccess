@@ -26,12 +26,9 @@ AddType text/plain;charset=UTF-8 .txt
   RewriteCond %{HTTP:Accept} text/markdown [NC]
   RewriteRule ^(index\.html)?$ /index.md [L,T=text/markdown;charset=UTF-8]
 
-  # Serve real files and directories directly
+  # Serve real files and directories (including hallomatices/, maticesprint/, cuentas/)
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d [OR]
   RewriteCond %{REQUEST_FILENAME} -l
   RewriteRule ^ - [L]
-
-  # Rewrite only known SPA routes; unknown URLs fall through to HTTP 404
-  RewriteRule ^(portfolio|projects|proyectos|videos|merch|digital|about|info|contact|impressum|privacy|cookies)/?$ /index.html [L]
 </IfModule>

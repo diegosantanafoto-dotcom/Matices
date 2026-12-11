@@ -1,28 +1,29 @@
-# matices.ch — Visual Direction, Editorial Photography & Film Production
+# matices — Textildruck, Stickerei & Social Media Content | St. Gallen
 
-> Studio led by Diego & Jessi in St. Gallen, Switzerland. Editorial photography, commercial cinema, brand design, web development, and AI workflow implementation for discerning couples and international brands.
+> Personalisierte Kleidung (DTF-Druck, Stickerei, Vinilo Textil) und Social-Media-Content-Produktion in St. Gallen, Schweiz. Beratung und Versand in die ganze Schweiz (DE / EN).
 
-## Services & Portfolio
+## Leistungen / Services
 
-- **Editorial Photography (`/portfolio`)**: Bespoke Weddings (Hochzeiten), Lifestyle, Editorial Portraits (Porträts), Fashion (Mode), and Commercial Brands (Marken).
-- **Cinema & Video (`/videos`)**: Commercial spots, luxury brand films, studio podcasts, fashion coverage, and music videos shot on RED and Sony Cinema Line cameras.
-- **Studio Journal (`/projects`)**: Lighting craft, chiaroscuro product photography, medium format color depth, and tethered Capture One studio workflows.
-- **Digital & AI (`/digital`)**: Custom AI virtual assistants, automated appointment booking, brand identity systems, high-speed web platforms, and full 360-degree production packages (CHF pricing).
+- **Textildruck & Stickerei (`/#ropa-personalizada`)**:
+  - Personalisierte T-Shirts, Hoodies & Workwear aus gekämmter Baumwolle (240–380 GSM)
+  - DTF-Druck, hochwertige Stickerei (Bordado) und Vinilo Textil
+  - Kleinserien, Firmenkleidung, Vereine und Event-Merchandise
+- **Content & Social Media (`/#contenido-redes`)**:
+  - 9:16 Reels & Kurzvideos für Instagram und TikTok
+  - Produkt- und Studiofotografie
+  - Kataloge, Lookbooks und laufende Social-Media-Betreuung
+- **Ausgewählte Arbeiten (`/#trabajos`)**: Somos Kirche, Event-Hoodies, Workwear-Kollektionen & Social-Media-Produktionen.
 
-## About Diego & Jessi (`/about`)
-
-We are Diego & Jessi, partners in life and the creative duo behind **matices**. From our base in **St. Gallen, Switzerland**, we work across Switzerland, Europe, and worldwide for clients seeking timeless visual storytelling, architectural precision, and distinctive brand identity.
-
-## Direct Contact (`/contact`)
+## Direktkontakt / Direct Contact
 
 - **Email**: [hallomatices@gmail.com](mailto:hallomatices@gmail.com)
-- **Phone / WhatsApp**: [+41 76 215 52 03](tel:+41762155203)
-- **Location**: St. Gallen, Switzerland
+- **WhatsApp / Telefon**: [+41 76 705 95 34](tel:+41767059534)
+- **Standort**: St. Gallen, Schweiz
+- **Instagram**: [@matices.ch_](https://www.instagram.com/matices.ch_)
 - **Facebook**: [facebook.com/matices.ch](https://www.facebook.com/matices.ch)
 
-## Legal & Compliance
+## Agent Resources
 
-- [Impressum (`/impressum`)](https://matices.ch/impressum)
-- [Datenschutz / Privacy Policy (`/privacy`)](https://matices.ch/privacy)
 - [Sitemap](https://matices.ch/sitemap.xml)
 - [llms.txt](https://matices.ch/llms.txt)
+- [MCP Server Card](https://matices.ch/.well-known/mcp/server-card.json)

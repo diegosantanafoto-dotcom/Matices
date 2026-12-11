@@ -1,10 +1,10 @@
 {
   "serverInfo": {
     "name": "matices-studio",
-    "title": "matices.ch — Visual Direction, Photography & Digital Studio",
-    "version": "1.0.0"
+    "title": "matices — Textildruck, Stickerei & Social Media Content | St. Gallen",
+    "version": "2.0.0"
   },
-  "description": "Visual direction, editorial photography, cinema production, and digital/AI studio in St. Gallen, Switzerland.",
+  "description": "Custom apparel printing (DTF, embroidery, textile vinyl) and Social Media content production studio in St. Gallen, Switzerland.",
   "websiteUrl": "https://matices.ch",
   "documentationUrl": "https://matices.ch/llms.txt",
   "transport": {
@@ -23,15 +23,15 @@
   "tools": [
     {
       "name": "get_studio_info",
-      "description": "Get studio details, location, languages (DE/EN), and contact channels for matices.ch."
+      "description": "Get matices studio location, languages (DE/EN), and WhatsApp/email contact details in St. Gallen, Switzerland."
     },
     {
-      "name": "list_portfolio_categories",
-      "description": "List available photography, cinema, and digital/AI service categories."
+      "name": "list_print_and_social_services",
+      "description": "List custom apparel printing techniques (DTF, embroidery, vinyl) and social media content packages."
     },
     {
-      "name": "open_project_briefing",
-      "description": "Open the interactive project briefing form in the browser with an optional project category."
+      "name": "open_quote_request",
+      "description": "Navigate to the matices quote and contact section or prepare a WhatsApp inquiry."
     }
   ]
 }
